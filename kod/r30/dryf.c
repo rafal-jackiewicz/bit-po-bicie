@@ -52,6 +52,7 @@ static void uruchom(uint8_t s)
     TCCR0B = 0;                         /* zatrzymaj badany timer */
     sposob = s;
     ile = 0;
+    TIFR0 = (1 << OCF0A) | (1 << TOV0); /* skasuj flagi pozostałe po poprzedniej próbie */
     if (s == AUTOMAT) {
         TCCR0A = (1 << WGM01);          /* tryb CTC */
         OCR0A = N_ZLICZEN - 1U;
