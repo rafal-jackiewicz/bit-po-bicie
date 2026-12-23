@@ -1,0 +1,10 @@
+// Blue Pill dla Renode z timerem TIM2 (rozdział 30): opis fabryczny stm32f103.repl go nie zawiera.
+using "platforms/cpus/stm32f103.repl"
+
+sram:
+    size: 0x00005000
+
+timer2: Timers.STM32_Timer @ sysbus <0x40000000, +0x400>
+    -> nvic@28
+    frequency: 8000000
+    initialLimit: 0xFFFF

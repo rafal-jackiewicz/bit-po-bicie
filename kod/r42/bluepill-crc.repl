@@ -1,0 +1,10 @@
+// Blue Pill z modułem CRC. Renode nie ma go w opisie F103; model serii F0 bez nastawianego
+// wielomianu zachowuje się jak moduł F103 (wariant F4 w Renode 1.15.3 kończy się błędem symulatora).
+using "platforms/cpus/stm32f103.repl"
+
+sram:
+    size: 0x00005000
+
+crc: CRC.STM32_CRC @ sysbus 0x40023000
+    series: STM32Series.F0
+    configurablePoly: false

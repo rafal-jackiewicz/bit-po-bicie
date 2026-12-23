@@ -1,0 +1,13 @@
+// Blue Pill dla Renode z modelami DMA1 i bxCAN (rozdział 41): opis fabryczny stm32f103.repl
+// ich nie zawiera. DMA: model kanałowy serii G0 (ten sam układ rejestrów co w F1).
+using "platforms/cpus/stm32f103.repl"
+
+sram:
+    size: 0x00005000
+
+dma1: DMA.STM32G0DMA @ sysbus 0x40020000
+    numberOfChannels: 7
+    [0-6] -> nvic@[11-17]
+
+can1: CAN.STMCAN @ sysbus <0x40006400, +0x400>
+    [0-3] -> nvic@[19-22]

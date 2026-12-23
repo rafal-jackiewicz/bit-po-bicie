@@ -1,0 +1,22 @@
+Device PIC18F45K22
+Hwtool SIM
+Set oscillator.frequency 4
+Set oscillator.frequencyunit Mega
+Set uart1io.uartioenabled true
+Set uart1io.output file
+Set uart1io.outputfile build/pic18f45k22/uart.txt
+Program "build/pic18f45k22/z/zestaw.elf"
+Break zestaw.c:15
+Run
+Wait
+Print /x LATD
+Stopwatch
+Run
+Wait
+Print /x LATD
+Stopwatch
+Run
+Wait
+Print /x LATD
+Stopwatch
+Quit

@@ -1,0 +1,17 @@
+# Repozytorium zawiera wyłącznie kod źródłowy przykładów z książki.
+# Wszystko inne w tym katalogu (rękopis, rysunki, noty katalogowe, skład) jest pomijane.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/NOTICE
+!/kod/
+
+# wyniki budowania
+build/
+*.o
+*.hex
+*.elf
+*.bin
+*.lst
+*.map
