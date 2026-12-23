@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przewodnik po połączeniach</title>
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<header>
+  <div class="tytul">
+    <h1>Przewodnik po połączeniach</h1>
+    <p id="podtytul">pin po pinie, ze sprawdzaniem na bieżąco</p>
+  </div>
+  <nav>
+    <select id="wybor-zestawu" aria-label="Zestaw połączeń"></select>
+    <button id="przycisk-pomoc" class="drugi">Pomoc</button>
+  </nav>
+</header>
+
+<main>
+  <section id="kroki" aria-label="Kroki"></section>
+
+  <section id="scena">
+    <div id="ustawienie" class="karta"></div>
+    <div id="rysunki" class="karta">
+      <div class="rys">
+        <h3 id="tytul-narzedzia"></h3>
+        <div id="rys-narzedzie"></div>
+        <p class="podpis" id="podpis-narzedzia"></p>
+      </div>
+      <div class="rys">
+        <h3 id="tytul-celu"></h3>
+        <div id="rys-cel"></div>
+        <p class="podpis" id="podpis-celu"></p>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="karta" id="stan" aria-live="polite"></div>
+    <div class="karta" id="polecenie"></div>
+    <div class="karta" id="przewody"></div>
+  </aside>
+</main>
+
+<div id="pomoc" hidden>
+  <div class="pomoc-okno" role="dialog" aria-label="Pomoc">
+    <button id="zamknij-pomoc" class="drugi">Zamknij</button>
+    <h2>Pomoc</h2>
+
+    <h3>Do czego służy ten program</h3>
+    <p>Prowadzi przez podłączenie programatora do płytki: pokazuje złącze tak, jak je trzymasz, wskazuje kolejny pin
+    i co sekundę pyta programator, co widzi. Przewody wpinasz w kolejności, w której pomyłka jest najmniej groźna:
+    masa, pomiar napięcia, dopiero potem sygnały.</p>
+
+    <h3>Jak znaleźć pin 1</h3>
+    <p>Złącze dwurzędowe ma trzy niezależne znaki. Wystarczą dwa zgodne.</p>
+    <ul>
+      <li><b>Klucz.</b> Gniazdo z kołkami ma w kołnierzu <b>wycięcie</b>. Wtyczka na taśmie ma w tym samym miejscu
+      <b>garb</b>. Rząd przy kluczu to piny nieparzyste: 1, 3, 5…</li>
+      <li><b>Trójkąt.</b> Mały trójkąt na kołnierzu albo na wtyczce wskazuje pin 1. Na płytce pin 1 ma zwykle pole kwadratowe.</li>
+      <li><b>Czerwona żyła.</b> Skrajna żyła taśmy w innym kolorze to żyła 1 i prowadzi do pinu 1.</li>
+    </ul>
+
+    <h3>Dlaczego rysunek bywa w lustrze</h3>
+    <p>Ten sam rozkład wygląda inaczej zależnie od tego, z której strony patrzysz. Widok na kołki gniazda i widok w otwory
+    wtyczki są swoimi lustrzanymi odbiciami. Przy kluczu u góry pin 1 jest <b>z prawej</b>, gdy patrzysz na kołki,
+    a <b>z lewej</b>, gdy patrzysz w otwory. Dlatego program najpierw pyta, co trzymasz w ręku, i rysuje dokładnie ten widok.
+    Noty katalogowe często nie piszą, który widok pokazują.</p>
+
+    <h3>Kto kogo zasila</h3>
+    <p>Oryginalny ST-LINK/V2 nie zasila płytki. Jego pin 1 to wejście: programator mierzy nim napięcie układu i do niego
+    dopasowuje poziomy sygnałów. Płytka musi mieć własne zasilanie. Jeżeli programator pokazuje 0 V, to albo płytka nie
+    jest zasilana, albo przewód pomiaru lub masy siedzi w złym pinie. Inne narzędzia (małe kopie ST-LINK, USBasp, PICkit)
+    potrafią zasilać układ; nigdy nie łącz dwóch źródeł zasilania naraz.</p>
+
+    <h3>Co program sprawdza, a czego nie</h3>
+    <table>
+      <tr><th>Znak</th><th>Znaczenie</th></tr>
+      <tr><td><span class="znak ok">✓</span> potwierdzony</td><td>Programator zobaczył skutek, który jest możliwy tylko przy dobrym połączeniu.</td></tr>
+      <tr><td><span class="znak czeka">●</span> wpięty</td><td>Zgłosiłeś wpięcie, ale tego przewodu nie da się sprawdzić osobno. Potwierdzi go któryś z następnych kroków.</td></tr>
+      <tr><td><span class="znak zle">!</span> błąd</td><td>Pomiar przeczy połączeniu, na przykład napięcie zniknęło.</td></tr>
+    </table>
+    <p>Sam programator nie widzi pojedynczych przewodów. Widzi dwa zdarzenia: napięcie układu (dobre są wtedy masa
+    i pomiar napięcia) oraz identyfikator układu (dobre są wtedy także zegar i dane). Program nigdy nie oznacza
+    przewodu jako potwierdzonego bez takiego pomiaru.</p>
+
+    <h3>Gdy coś idzie źle</h3>
+    <ul>
+      <li><b>Dioda zasilania płytki gaśnie po podłączeniu.</b> Odłącz zasilanie płytki. Przewód zasilania trafił w masę.
+      Krótkie zwarcie zwykle niczego nie niszczy, ale nie zostawiaj go.</li>
+      <li><b>0 V mimo świecącej diody.</b> Lustro albo zły rząd. Wróć do ustawienia i sprawdź widok oraz stronę czerwonej żyły.</li>
+      <li><b>Jest napięcie, nie ma układu.</b> Zamienione dane z zegarem, zworki BOOT, albo program w układzie wyłączył
+      łącze debugowania (tryb Standby, przestawione piny). Pomaga zworka BOOT0 = 1 i reset.</li>
+      <li><b>Programator zajęty.</b> Inny program (IDE, st-flash, openocd) trzyma połączenie. Zamknij go.</li>
+    </ul>
+
+    <h3>Tryb pokazowy</h3>
+    <p>Uruchomiony z opcją <code>--pokaz</code> program nie dotyka sprzętu. Stan połączenia ustawiasz przyciskami
+    w karcie „Stan połączenia”. Służy do obejrzenia przebiegu przed pierwszym podłączeniem.</p>
+
+    <h3>Źródła danych</h3>
+    <ul id="zrodla"></ul>
+    <p>Rozkłady pinów pochodzą z dokumentacji producentów. Kopie programatorów miewają inny rozkład:
+    wtedy wiążący jest nadruk na obudowie, nie ten program.</p>
+  </div>
+</div>
+
+<script src="program.js"></script>
+</body>
+</html>

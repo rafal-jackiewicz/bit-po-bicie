@@ -1,0 +1,74 @@
+{
+  "id": "stlink-v2-bluepill",
+  "tytul": "ST-LINK/V2 → Blue Pill (SWD)",
+  "opis": "Oryginalny programator ST-LINK/V2 (białe pudełko, złącze 20-pinowe) i płytka Blue Pill z układem STM32F103C8T6. Cztery przewody.",
+  "sprawdzarka": "stlink",
+  "sprawdzarka_parametry": { "cel": "target/stm32f1x.cfg", "napiecie_min": 3.0, "napiecie_max": 3.6 },
+  "narzedzie": {
+    "nazwa": "ST-LINK/V2",
+    "zlacze": {
+      "rodzaj": "2xN",
+      "pary": 10,
+      "klucz": "nieparzyste",
+      "zrodlo": "ST UM1075, rys. 10 i tab. 4"
+    },
+    "sposoby": [
+      { "id": "kolki", "nazwa": "Przewody wprost na kołki programatora",
+        "opis": "Taśma zdjęta. Patrzysz w złącze programatora: widzisz kołki, a w kołnierzu wycięcie." },
+      { "id": "tasma", "nazwa": "Przez taśmę 20-żyłową",
+        "opis": "Taśma wpięta w programator. Patrzysz w otwory wtyczki na jej wolnym końcu: na obudowie jest garb." }
+    ],
+    "uwagi_do_pinow": {
+      "19": "3,3 V z programatora. Instrukcja ST każe zostawić ten pin wolny.",
+      "2": "Drugi pin pomiaru napięcia (połączony z pinem 1)."
+    }
+  },
+  "cel": {
+    "nazwa": "Blue Pill",
+    "zlacze": {
+      "rodzaj": "1xN",
+      "opis": "Listwa czterech kołków na krótkim boku płytki, naprzeciw gniazda USB.",
+      "etykiety": ["GND", "SWCLK", "SWDIO", "3V3"],
+      "kolejnosci": [
+        ["GND", "SWCLK", "SWDIO", "3V3"],
+        ["3V3", "SWDIO", "SWCLK", "GND"]
+      ],
+      "inne_napisy": { "SWCLK": "CLK, DCLK, SWCLK", "SWDIO": "DIO, SWIO, SWDIO", "3V3": "3V3, 3.3, V3", "GND": "GND, G" },
+      "zrodlo": "schemat płytki (vcc-gnd.com, 2016); o kolejności na laminacie rozstrzyga nadruk"
+    }
+  },
+  "przewody": [
+    { "id": "gnd",   "sygnal": "GND",   "pin": 20, "etykieta": "GND",   "kolor": "#3a3a3a", "nazwa": "masa" },
+    { "id": "vapp",  "sygnal": "VAPP",  "pin": 1,  "etykieta": "3V3",   "kolor": "#d6362b", "nazwa": "pomiar napięcia płytki" },
+    { "id": "swclk", "sygnal": "SWCLK", "pin": 9,  "etykieta": "SWCLK", "kolor": "#e0a200", "nazwa": "zegar SWD" },
+    { "id": "swdio", "sygnal": "SWDIO", "pin": 7,  "etykieta": "SWDIO", "kolor": "#2a7fd4", "nazwa": "dane SWD" }
+  ],
+  "kroki": [
+    { "id": "start", "tytul": "Przygotowanie",
+      "tresc": "Odłącz kabel USB od Blue Pill: płytka ma być bez zasilania. Programator podłącz do komputera. Obie zworki BOOT na Blue Pill zostaw w położeniu 0.",
+      "warunek": "sonda", "warunek_opis": "komputer widzi programator",
+      "gdy_nie": "Komputer nie widzi programatora. Sprawdź kabel USB programatora. W Linuksie polecenie lsusb powinno pokazać urządzenie 0483:3748." },
+    { "id": "gnd", "tytul": "Masa", "przewod": "gnd",
+      "tresc": "Zacznij od masy. Wepnij przewód w zaznaczony pin programatora i w pin GND płytki.",
+      "pewnosc": "Tego przewodu nie da się sprawdzić osobno. Potwierdzi go następny krok." },
+    { "id": "vapp", "tytul": "Pomiar napięcia", "przewod": "vapp",
+      "tresc": "Wepnij przewód w pin 1 programatora i w pin 3V3 płytki. Dopiero potem podłącz kabel USB do Blue Pill i od razu spójrz na czerwoną diodę PWR.",
+      "ostrzezenie": "Jeśli dioda PWR nie świeci albo zgasła, natychmiast odłącz kabel USB od Blue Pill. Przewód 3V3 trafił wtedy w masę programatora i zwiera zasilanie płytki.",
+      "warunek": "napiecie", "warunek_opis": "programator mierzy napięcie płytki",
+      "gdy_nie": "Programator mierzy 0 V. Jeśli dioda PWR świeci, to przewód 3V3 albo przewód masy siedzi w złym pinie programatora. Najczęstsza przyczyna: widok w lustrze. Sprawdź jeszcze raz, czy patrzysz w kołki, czy w otwory, i po której stronie jest czerwona żyła." },
+    { "id": "swclk", "tytul": "Zegar", "przewod": "swclk",
+      "tresc": "Wepnij przewód zegara SWCLK.",
+      "pewnosc": "Zegar i dane sprawdzamy razem, po następnym kroku." },
+    { "id": "swdio", "tytul": "Dane", "przewod": "swdio",
+      "tresc": "Wepnij przewód danych SWDIO.",
+      "warunek": "uklad", "warunek_opis": "programator odczytał identyfikator układu",
+      "gdy_nie": "Napięcie jest, a układ nie odpowiada. Kolejno: 1) zamień miejscami przewody SWDIO i SWCLK po stronie płytki; 2) sprawdź, czy obie zworki BOOT są w położeniu 0; 3) naciśnij RESET na płytce: program, który usypia układ albo przestawia piny PA13 i PA14, odcina programator (wtedy przełóż zworkę BOOT0 na 1, naciśnij RESET, wgraj inny program i cofnij zworkę)." },
+    { "id": "koniec", "tytul": "Gotowe",
+      "tresc": "Połączenie działa. Pin 19 programatora zostaje wolny. Program wgrasz poleceniem: st-flash write build/bluepill/hello.bin 0x08000000 (rozdział 2.6)." }
+  ],
+  "zrodla": [
+    "ST UM1075, ST-LINK/V2 in-circuit debugger/programmer: tab. 4 (sygnały), rys. 10 (numeracja i klucz)",
+    "Schemat płytki Blue Pill, vcc-gnd.com, 2016",
+    "Książka „Bit po bicie”, Dodatek K.1, K.2 i K.5"
+  ]
+}

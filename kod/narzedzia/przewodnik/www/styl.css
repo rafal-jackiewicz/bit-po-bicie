@@ -1,0 +1,78 @@
+:root {
+  --tlo: #f4f5f7; --karta: #ffffff; --tekst: #1c2330; --cichy: #5c6675; --linia: #d9dde3;
+  --akcent: #1f6feb; --ok: #1a7f37; --zle: #c62828; --czeka: #9a6700;
+  --obudowa: #2b2f36; --obudowa2: #3b414b; --kolek: #d9b44a; --otwor: #0f1114; --laminat: #1d5fa8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tlo: #12151a; --karta: #1b2027; --tekst: #e6e9ee; --cichy: #9aa4b2; --linia: #303743;
+          --akcent: #58a6ff; --ok: #3fb950; --zle: #ff6b61; --czeka: #d29922;
+          --obudowa: #4a515c; --obudowa2: #5b6370; --otwor: #06070a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--tlo); color: var(--tekst); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--linia); background: var(--karta); }
+h1 { margin: 0; font-size: 19px; }
+header p { margin: 0; color: var(--cichy); font-size: 13px; }
+nav { display: flex; gap: 10px; align-items: center; }
+select, button { font: inherit; border-radius: 7px; border: 1px solid var(--linia); padding: 7px 12px; background: var(--karta); color: var(--tekst); }
+button { cursor: pointer; background: var(--akcent); color: #fff; border-color: transparent; font-weight: 600; }
+button.drugi { background: var(--karta); color: var(--tekst); border-color: var(--linia); font-weight: 500; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+main { display: grid; grid-template-columns: 210px minmax(0, 1fr) 330px; gap: 16px; padding: 16px 22px; align-items: start; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+.karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 14px; margin: 0 0 8px; }
+
+#kroki ol { list-style: none; margin: 0; padding: 0; }
+#kroki li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--cichy); }
+#kroki li.teraz { background: var(--karta); color: var(--tekst); font-weight: 600; border: 1px solid var(--linia); }
+#kroki li.zrobione { color: var(--tekst); }
+#kroki .nr { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 12px; flex: none; }
+#kroki li.zrobione .nr { background: var(--ok); border-color: var(--ok); color: #fff; }
+#kroki li.teraz .nr { background: var(--akcent); border-color: var(--akcent); color: #fff; }
+
+#ustawienie fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+#ustawienie legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.wybory { display: flex; flex-wrap: wrap; gap: 8px; }
+.wybory label { border: 1px solid var(--linia); border-radius: 8px; padding: 8px 12px; cursor: pointer; max-width: 330px; }
+.wybory label:has(input:checked) { border-color: var(--akcent); box-shadow: 0 0 0 1px var(--akcent) inset; }
+.wybory input { margin-right: 6px; }
+.wybory small { display: block; color: var(--cichy); }
+.ostrzezenie { border-left: 4px solid var(--zle); background: color-mix(in srgb, var(--zle) 9%, transparent); padding: 8px 12px; border-radius: 4px; margin: 10px 0; }
+.uwaga { border-left: 4px solid var(--czeka); background: color-mix(in srgb, var(--czeka) 10%, transparent); padding: 8px 12px; border-radius: 4px; margin: 10px 0; }
+.dobrze { border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); padding: 8px 12px; border-radius: 4px; margin: 10px 0; }
+
+#rysunki { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.rys svg { width: 100%; height: auto; display: block; }
+.podpis { color: var(--cichy); font-size: 13px; margin: 4px 0 10px; }
+svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--tekst); }
+svg .nrpinu { font-size: 11px; fill: var(--cichy); }
+svg .etykieta { font-size: 13px; font-weight: 600; }
+svg .teraz-pierscien { fill: none; stroke: var(--akcent); stroke-width: 3; animation: puls 1.1s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes puls { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { svg .teraz-pierscien { animation: none; } }
+
+#stan .wiersz { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--linia); }
+#stan .wiersz:last-of-type { border-bottom: 0; }
+#stan .napiecie { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.znak { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; }
+.znak.ok { background: var(--ok); } .znak.zle { background: var(--zle); } .znak.czeka { background: var(--czeka); } .znak.brak { background: var(--cichy); }
+#stan .pokaz { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+#stan .pokaz button { padding: 4px 8px; font-size: 12px; }
+#polecenie .przyciski { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+#polecenie .pin { font-size: 22px; font-weight: 700; }
+#przewody ul { list-style: none; margin: 0; padding: 0; }
+#przewody li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+#przewody .kolor { width: 22px; height: 6px; border-radius: 3px; flex: none; }
+#przewody .kto { flex: 1; }
+#przewody small { color: var(--cichy); }
+
+#pomoc { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); display: grid; place-items: start center; overflow: auto; padding: 30px 16px; z-index: 10; }
+#pomoc[hidden] { display: none; }
+.pomoc-okno { background: var(--karta); border-radius: 12px; max-width: 760px; padding: 22px 26px; position: relative; }
+.pomoc-okno #zamknij-pomoc { position: absolute; top: 16px; right: 16px; }
+.pomoc-okno h3 { margin-top: 20px; font-size: 15px; }
+.pomoc-okno table { border-collapse: collapse; width: 100%; }
+.pomoc-okno td, .pomoc-okno th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linia); vertical-align: top; }
+code { background: color-mix(in srgb, var(--cichy) 15%, transparent); padding: 1px 5px; border-radius: 4px; }
